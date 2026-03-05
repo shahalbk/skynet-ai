@@ -1,0 +1,17 @@
+/.vscode
+/AI_CONSTITUTION.md
+/benign_meta_additions.csv
+/blind_test.py
+/conversation_state.py
+/data
+/localchat
+/logs
+/memory
+/Modelfile
+/retrain_gatekeeper.py
+/retrain_xgboost.py
+/storage
+/tempCodeRunnerFile.py
+/train_gatekeeper.py
+/validate_retrain.py
+/__pycache__

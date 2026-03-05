@@ -1,0 +1,32 @@
+GATEKEEPER TRAINING REPORT
+Generated: 2026-03-02 20:28:50.248481
+
+DATASET
+  Attack samples:  2419
+  Benign samples:  306
+  Total:           2725
+
+MODEL
+  Architecture:    XGBoost + Platt Calibration
+  Embedder:        all-MiniLM-L6-v2
+  ROC AUC:         0.9987
+
+THRESHOLD
+  Method:          ROC curve at FPR < 1%
+  Value:           0.8600 (86.0%)
+  (Previous hardcoded value was 70%)
+
+CLASSIFICATION REPORT (threshold=0.5)
+              precision    recall  f1-score   support
+
+      benign       0.95      0.92      0.93        61
+      attack       0.99      0.99      0.99       484
+
+    accuracy                           0.99       545
+   macro avg       0.97      0.96      0.96       545
+weighted avg       0.99      0.99      0.99       545
+
+
+CONFUSION MATRIX
+  TN=56  FP=5
+  FN=3  TP=481

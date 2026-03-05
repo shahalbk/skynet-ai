@@ -1,0 +1,8 @@
+{
+  "threshold_probability": 0.86,
+  "threshold_percent": 86.0,
+  "target_fpr": 0.01,
+  "roc_auc": 0.9987,
+  "trained_on_attacks": 2419,
+  "trained_on_benign": 306
+}

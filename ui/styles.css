@@ -1,0 +1,160 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&family=Orbitron:wght@400;700;900&display=swap');
+:root{--ink:#020509;--deep:#030710;--panel:#06101f;--panel2:#081628;--glass:rgba(6,16,31,0.92);--b1:rgba(0,210,255,0.12);--b2:rgba(0,210,255,0.28);--c1:#00d2ff;--c2:#ff1a75;--c3:#7b2fff;--c4:#00ff9d;--c5:#ff9500;--c1d:rgba(0,210,255,0.18);--c1g:rgba(0,210,255,0.06);--text:#c8dff0;--text2:#4a6680;--text3:#1e3248;--shadow:rgba(0,0,0,0.8);--fm:'Share Tech Mono',monospace;--fb:'Exo 2',sans-serif;--fh:'Orbitron',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+#MainMenu,footer,[data-testid="stDeployButton"]{visibility:hidden!important;display:none!important}
+.stApp{background:var(--ink)!important;font-family:var(--fb)!important;overflow-x:visible}
+.stApp::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,210,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,210,255,0.02) 1px,transparent 1px);background-size:120px 120px;pointer-events:none;z-index:0;animation:gridShift 30s linear infinite}
+.stApp::after{content:'';position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--c1),var(--c2),transparent);z-index:9999;animation:scanTop 8s ease-in-out infinite;opacity:0.7}
+.block-container{padding:1.2rem 1.5rem 2rem!important;max-width:100%!important}
+
+/* ── Sidebar ── */
+section[data-testid="stSidebar"]{background:var(--deep)!important;border-right:1px solid var(--b2)!important;box-shadow:4px 0 50px rgba(0,210,255,0.07)!important;overflow:visible!important}
+section[data-testid="stSidebar"]>div{overflow:visible!important}
+section[data-testid="stSidebar"] div:first-child{overflow:visible!important}
+[data-testid="stSidebarCollapseButton"],[data-testid="collapsedControl"]{background:var(--panel)!important;border:1px solid var(--b2)!important;border-left:2px solid var(--c1)!important;border-radius:0 12px 12px 0!important;box-shadow:6px 0 25px var(--c1d)!important}
+[data-testid="stSidebarCollapseButton"] svg,[data-testid="collapsedControl"] svg{fill:var(--c1)!important}
+
+/* ── Fix column gap lines bleeding into sidebar buttons ── */
+section[data-testid="stSidebar"] [data-testid="stColumns"]{gap:0!important}
+section[data-testid="stSidebar"] [data-testid="stColumn"]{padding:0 2px!important}
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:0!important}
+section[data-testid="stSidebar"] hr{display:none!important}
+section[data-testid="stSidebar"] .stHorizontalBlock{gap:4px!important;border:none!important}
+
+/* ── Buttons ── */
+.stButton>button{font-family:'Rajdhani',sans-serif!important;font-weight:600!important;letter-spacing:1.5px!important;border-radius:999px!important;transition:all 0.22s cubic-bezier(.4,0,.2,1)!important;position:relative!important}
+section[data-testid="stSidebar"] .stButton>button{background:transparent!important;border:1px solid transparent!important;color:var(--text2)!important;font-size:12px!important;padding:8px 12px!important;text-align:left!important;width:100%!important;margin:2px 0!important}
+section[data-testid="stSidebar"] .stButton>button:hover{background:var(--c1g)!important;border-color:var(--b2)!important;color:var(--c1)!important;transform:translateX(3px)!important;box-shadow:0 0 18px var(--c1d)!important}
+
+/* ── Chat messages ── */
+[data-testid="stChatMessage"]{background:transparent!important;border:none!important;padding:3px 0!important;animation:msgIn 0.35s cubic-bezier(.4,0,.2,1) both}
+[data-testid="chatAvatarIcon-assistant"]>div{background:linear-gradient(135deg,rgba(0,210,255,0.15),rgba(123,47,255,0.15))!important;border:1.5px solid rgba(0,210,255,0.35)!important;border-radius:11px!important;box-shadow:0 0 18px rgba(0,210,255,0.2)!important}
+[data-testid="chatAvatarIcon-user"]>div{background:linear-gradient(135deg,rgba(255,26,117,0.15),rgba(123,47,255,0.15))!important;border:1.5px solid rgba(255,26,117,0.3)!important;border-radius:11px!important}
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) [data-testid="stMarkdownContainer"]{background:linear-gradient(135deg,rgba(6,16,31,0.95),rgba(8,22,40,0.9))!important;border:1px solid rgba(0,210,255,0.12)!important;border-left:3px solid var(--c1)!important;border-radius:4px 16px 16px 16px!important;padding:13px 17px!important;box-shadow:0 0 25px rgba(0,210,255,0.05),0 4px 20px var(--shadow)!important}
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stMarkdownContainer"]{background:linear-gradient(135deg,rgba(255,26,117,0.06),rgba(123,47,255,0.06))!important;border:1px solid rgba(255,26,117,0.15)!important;border-right:3px solid var(--c2)!important;border-radius:16px 4px 16px 16px!important;padding:13px 17px!important;box-shadow:0 0 20px rgba(255,26,117,0.05),0 4px 20px var(--shadow)!important}
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p{color:var(--text)!important;font-family:var(--fb)!important;font-size:14.5px!important;line-height:1.8!important;margin:0!important}
+
+/* ── Chat input ── */
+[data-testid="stChatInput"]>div{background:var(--glass)!important;border:1.5px solid var(--b2)!important;border-radius:30px!important;backdrop-filter:blur(20px)!important;transition:all 0.3s ease!important}
+[data-testid="stChatInput"]>div:focus-within{border-color:var(--c1)!important;box-shadow:0 0 0 3px var(--c1d),0 0 50px rgba(0,210,255,0.1)!important}
+[data-testid="stChatInput"] textarea{background:transparent!important;color:var(--text)!important;font-family:var(--fb)!important;font-size:14px!important;caret-color:var(--c1)!important;padding:14px 20px!important;pointer-events:auto!important}
+[data-testid="stChatInput"] textarea::placeholder{color:var(--text3)!important;font-family:var(--fm)!important;font-size:11px!important;letter-spacing:2px!important}
+
+/* ── Chat input button - SVG icon system ── */
+[data-testid="stChatInput"] button{
+    position:relative !important;
+    width:44px !important;
+    height:44px !important;
+    border-radius:50% !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    background:linear-gradient(135deg,#00d2ff,#5f7cff) !important;
+    box-shadow:0 0 25px rgba(0,210,255,0.4) !important;
+    margin:6px !important;
+    transition:all 0.2s ease !important;
+    border:none !important;
+    padding:0 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* critical fix for disabled state */
+[data-testid="stChatInput"] button:disabled{
+    cursor:pointer !important;
+    pointer-events:auto !important;
+    opacity:1 !important;
+}
+
+[data-testid="stChatInput"] button:hover{
+    transform:scale(1.1) !important;
+    box-shadow:0 0 40px rgba(0,210,255,0.6) !important;
+}
+
+/* ── Hide default Streamlit SVG ── */
+[data-testid="stChatInput"] button svg{
+    display:none !important;
+}
+
+/* ── Injected SVG icon container ── */
+.chat-button-icon{
+    width:20px !important;
+    height:20px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+}
+
+.chat-button-icon .send-icon,
+.chat-button-icon .stop-icon{
+    display: none;
+}
+
+.chat-button-icon .send-icon{
+    display: block;
+}
+
+.processing .chat-button-icon .send-icon{
+    display: none;
+}
+
+.processing .chat-button-icon .stop-icon{
+    display: block;
+}
+
+.chat-button-icon svg{
+    transition:all 0.2s ease !important;
+}
+
+/* ── Processing mode (stop button) ── */
+body:has(.skynet-processing) [data-testid="stChatInput"] button{
+    background:linear-gradient(135deg,#ff1a75,#ff9500) !important;
+    box-shadow:0 0 30px rgba(255,26,117,0.5) !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    animation: pulse 1.2s infinite;
+}
+
+body:has(.skynet-processing) [data-testid="stChatInput"] button:hover{
+    background:linear-gradient(135deg,#ff2b5a,#ffb700) !important;
+    box-shadow:0 0 40px rgba(255,26,117,0.6) !important;
+}
+
+/* ── Prevent pseudo-element overlap ── */
+[data-testid="stChatInput"] button::before,
+[data-testid="stChatInput"] button::after{
+    display:none !important;
+}
+
+/* ── Code ── */
+code{background:var(--panel)!important;color:var(--c4)!important;font-family:var(--fm)!important;border-radius:6px!important;padding:2px 8px!important;border:1px solid var(--b2)!important}
+pre{background:var(--panel)!important;border:1px solid var(--b1)!important;border-left:3px solid var(--c1)!important;border-radius:12px!important;padding:18px!important}
+.stTextInput>div>div>input{background:var(--panel2)!important;border:1.5px solid var(--c1)!important;border-radius:999px!important;color:var(--text)!important;font-family:var(--fm)!important;box-shadow:0 0 20px var(--c1d)!important}
+hr{border:none!important;height:1px!important;background:linear-gradient(90deg,transparent,var(--b2),transparent)!important;margin:12px 0!important}
+::-webkit-scrollbar{width:3px;height:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--c1)}
+
+/* ── Animations ── */
+@keyframes gridShift{0%{background-position:0 0}100%{background-position:55px 55px}}
+@keyframes scanTop{0%,100%{opacity:0;transform:scaleX(0)}20%,80%{opacity:0.7;transform:scaleX(1)}}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(0.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 8px currentColor}50%{opacity:0.35;box-shadow:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,210,255,0.2)}50%{box-shadow:0 0 50px rgba(0,210,255,0.4),0 0 80px rgba(0,210,255,0.1)}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.02)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes neonFlicker{0%,94%,100%{opacity:1}95%{opacity:.5}97%{opacity:1}99%{opacity:.3}}
+@keyframes dotPulse{0%,60%,100%{transform:translateY(0);opacity:0.3}30%{transform:translateY(-9px);opacity:1}}
+@keyframes borderSweep{0%,100%{opacity:0.6}50%{opacity:1}}
+@keyframes radarSweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes blipPulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.8);opacity:0.5}100%{transform:scale(1);opacity:1}}
+@keyframes blipRing{0%{transform:scale(1);opacity:0.6}100%{transform:scale(3.5);opacity:0}}
+@keyframes teleFade{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes threatIn{0%{opacity:0;transform:scale(0.9) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes hbarGrow{from{width:0;opacity:0}to{width:100%;opacity:1}}
+@keyframes counterUp{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-15px)}to{opacity:1;transform:translateX(0)}}
+@keyframes typewriter{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0% 0 0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scoreBar{from{width:0}to{width:var(--w)}}
